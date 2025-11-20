@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<!-- 
+  @author: 李昭
+  @description: 生日祝福页面
+  @created: 2025/11/21/00：45
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>姐姐生日快乐！！！</title>
+
+ <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        .birthday-text {
+            position: relative;
+            z-index: 10;
+            font-size: 50px;
+            font-weight: bold;
+            font-family: 华文彩云;
+            text-align: center;
+            margin-top: 50px;
+            text-shadow: 2px 2px 5px rgb(207, 119, 215), 0 60px 10px rgba(0,0,0,0.3);
+            box-shadow: 2px 2px 5px rgb(156, 74, 163);
+            filter: url(#wave-shadow-filter);
+            animation: wave-shadow 2s infinite;
+        }
+
+        @keyframes wave-shadow {
+            0%, 100% {
+                box-shadow: 2px 2px 5px hsl(0, 100%, 70%);
+            }
+            12.5% {
+                box-shadow: 2px 2px 5px hsl(30, 100%, 70%);
+            }
+            25% {
+                box-shadow: 5px 5px 10px hsl(60, 100%, 70%);
+            }
+            37.5% {
+                box-shadow: 5px 5px 10px hsl(120, 100%, 70%);
+            }
+            50% {
+                box-shadow: 2px 2px 5px hsl(180, 100%, 70%);
+            }
+            62.5% {
+                box-shadow: 2px 2px 5px hsl(240, 100%, 70%);
+            }
+            75% {
+                box-shadow: 2px 2px 10px hsl(270, 100%, 70%); 
+            }
+            87.5% {
+                box-shadow: 2px 2px 10px hsl(300, 100%, 70%); 
+            }
+        }
+
+        .wave-char {
+            display: inline-block;
+            animation: wave 1s infinite ease-in-out;
+            margin: 0 3px;
+        }
+
+        .wave-char:nth-child(2n) {
+            animation-delay: 0.1s;
+        }
+
+        .wave-char:nth-child(3n) {
+            animation-delay: 0.2s;
+        }
+
+        .wave-char:nth-child(4n) {
+            animation-delay: 0.3s;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: sepia(0.3) hue-rotate(-30deg) brightness(1.1);
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: fall linear forwards;
+            /* 添加模糊效果使星星更柔和 */
+            filter: blur(0.5px);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .heart {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff69b4;
+            transform: rotate(-45deg);
+            animation: fall linear forwards;
+            pointer-events: none;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background-color: inherit;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart:before {
+            top: -5px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: 5px;
+        }
+
+        .popup-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(2); /* 放大2倍 */
+            background-color: transparent; /* 去掉填充色 */
+            color: #ff69b4; /* 粉色文字 */
+            padding: 30px 50px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 1s ease;
+            /* 使用艺术字体 */
+            font-family: '华文彩云', 'STCaiyun', '幼圆', 'YouYuan', cursive, sans-serif;
+            /* 波浪线边框 */
+            border: 3px solid #ff69b4;
+            border-radius: 15px;
+            /* 创建波浪边框效果 */
+            box-shadow: 
+                0 0 10px rgba(255, 105, 180, 0.8),
+                inset 0 0 10px rgba(255, 105, 180, 0.8);
+            /* 边缘柔化 */
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.8));
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+            /* 自适应文本大小 */
+            white-space: nowrap;
+        }
+
+        .popup-message.show {
+            opacity: 1;
+        }
+
+        .popup-message.hide {
+            opacity: 0;
+        }
+
+        .details-content {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+
+        .details-content.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .details-content img {
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .close-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* 隐藏默认的details箭头 */
+        details summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* 添加红色爱心符号 */
+        details summary::before {
+            content: "❤";
+            color: #ff69b4;
+            font-size: 60px;
+            margin-right: 20px;
+            display: inline-block;
+            transform: translateX(150px);
+            transition: transform 0.3s ease;
+        }
+
+        /* 展开时爱心旋转效果 */
+        details[open] summary::before {
+            transform: rotate(30deg);
+        }
+
+        /* 为指定段落设置华文彩云字体和20px字体大小 */
+        div > p {
+            font-family: '华文彩云', 'STCaiyun', cursive, sans-serif;
+            font-size: 40px;
+            color: #ff69b4; /* 粉色文字以匹配主题 */
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="birthday-text">
+        <span>◈</span>
+        <span class="wave-char"> </span>
+        <span class="wave-char">H</span>
+        <span class="wave-char">a</span>
+        <span class="wave-char">p</span>
+        <span class="wave-char">p</span>
+        <span class="wave-char">y</span>
+        <span class="wave-char"> </span>
+        <span class="wave-char">B</span>
+        <span class="wave-char">i</span>
+        <span class="wave-char">r</span>
+        <span class="wave-char">t</span>
+        <span class="wave-char">h</span>
+        <span class="wave-char">d</span>
+        <span class="wave-char">a</span>
+        <span class="wave-char">y</span>
+        <span class="wave-char"> </span>
+        <span class="wave-char">T</span>
+        <span class="wave-char">o</span>
+        <span class="wave-char"> </span>
+        <span class="wave-char">Y</span>
+        <span class="wave-char">o</span>
+        <span class="wave-char">u</span>
+        <span class="wave-char"> </span>
+        <span>◈</span>
+    </div>
+
+    <svg width="0" height="0">
+        <filter id="wave-shadow-filter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="warp" />
+            <feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="15" in="SourceGraphic" in2="warp" />
+        </filter>
+    </svg>
+
+    <div>
+        <img class="background-image" 
+            src="https://pic2.zhimg.com/v2-9dc953329401c0d4e6ca06bbb78e5499_r.jpg" 
+            alt="happy！！">
+    </div>
+    
+    <br><br>
+    <div>
+        <p>
+            &nbsp;&nbsp;请点击下方爱心！！！
+        </p>   
+    </div>
+
+    <div>
+        <details id="birthday-details">
+            
+            <summary>
+                <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+                <p 
+                style="text-align: right; 
+                margin: 0 20px 10px 0; 
+                font-family: '华文彩云'; 
+                color: #ff69b4; 
+                font-size: 35px;">
+                    这首歌送给你
+                </p>
+                
+                <iframe 
+                frameborder="no" 
+                border="0" 
+                marginwidth="0" 
+                marginheight="0"
+                width=330
+                height=86
+                src="//music.163.com/outchain/player?type=2&id=2607364289&auto=1&height=66"
+                style="position: fixed; bottom: 20px; right: 20px; z-index: 100;">
+                </iframe>
+            </summary>
+
+            <div id="details-modal" class="details-content">
+                <button class="close-btn">&times;</button>
+                <img src="https://ts2.tc.mm.bing.net/th/id/OIP-C.kvu1hmsp058M0XxpeDcEJwHaFu?rs=1&pid=ImgDetMain&o=7&rm=3" 
+                alt="happy！">   
+            </div>
+        </details>
+
+    </div>
+
+    <script>
+        //特效
+        function createStarsAndHearts() {
+            const container = document.createElement('div');
+            container.className = 'stars-container';
+            document.body.appendChild(container);
+
+            // 原有的星星生成函数
+            function generateStar() {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // 显著增大随机大小范围 (4-12px)
+                const size = Math.random() * 8 + 4;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                // 随机位置
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = '-20px';
+                
+                // 黄色和白色系
+                const colors = [
+                    '#ffff00', '#ffffff', '#fffacd',  
+                    '#ffd700', '#fffaf0', '#f0ffff'
+                ];
+                star.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // 增强发光效果
+                star.style.boxShadow = `0 0 ${size/2}px ${size/3}px rgba(255, 255, 255, 0.5)`;
+                
+                // 适中的动画时长 (2-5秒)
+                const duration = Math.random() * 3 + 2;
+                star.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(star);
+                
+                // 动画结束后移除星星
+                setTimeout(() => {
+                    if (star.parentNode) {
+                        star.parentNode.removeChild(star);
+                    }
+                }, duration * 1000);
+            }
+
+            // 新增的爱心生成函数
+            function generateHeart() {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                
+                // 随机大小 (6-16px)
+                const size = Math.random() * 10 + 6;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                
+                // 随机位置
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = '-20px';
+                
+                // 粉色和紫色系颜色
+                const colors = [
+                    '#ff69b4', '#ff1493', '#ffb6c1',  // 粉色系
+                    '#da70d6', '#ba55d3', '#9370db'   // 紫色系
+                ];
+                heart.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // 适中的动画时长 (3-6秒)
+                const duration = Math.random() * 3 + 3;
+                heart.style.animationDuration = `${duration}s`;
+                
+                container.appendChild(heart);
+                
+                // 动画结束后移除爱心
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, duration * 1000);
+            }
+
+            // 同时生成星星和爱心
+            setInterval(generateStar, 300);   // 每200ms生成星星
+            setInterval(generateHeart, 500);  // 每300ms生成爱心
+        }
+
+        // 页面加载完成后开始生成星星和爱心
+        window.addEventListener('load', createStarsAndHearts);
+
+        // 添加弹出消息函数
+        function showPopupMessage(message, duration, fadeOutTime) {
+            const popup = document.createElement('div');
+            popup.className = 'popup-message';
+            popup.innerHTML = message;
+            document.body.appendChild(popup);
+            
+            // 淡入显示
+            setTimeout(() => {
+                popup.classList.add('show');
+            }, 10);
+            
+            // 持续显示指定时间后淡出
+            setTimeout(() => {
+                popup.classList.remove('show');
+                popup.classList.add('hide');
+            }, duration);
+            
+            // 移除元素
+            setTimeout(() => {
+                if (popup.parentNode) {
+                    popup.parentNode.removeChild(popup);
+                }
+            }, duration + fadeOutTime);
+        }
+
+        // 页面加载完成后设置定时器
+        window.addEventListener('load', function() {
+            // 第3秒显示第一条消息
+            setTimeout(() => {
+                showPopupMessage('祝你三十三岁生日快乐！', 3000, 1000);
+            }, 3000);
+            
+            // 第10秒显示第二条消息
+            setTimeout(() => {
+                showPopupMessage('希望你新岁新气象&nbsp;&nbsp;<br>长龄长工资<br>财源滚滚&nbsp;&nbsp;天天开心~', 6000, 1500);
+            }, 10000);
+        });
+        
+        // 添加事件监听器
+        document.addEventListener('DOMContentLoaded', function() {
+            const details = document.getElementById('birthday-details');
+            const modal = document.getElementById('details-modal');
+            const closeBtn = document.querySelector('.close-btn');
+            
+            // 当details打开时显示模态框
+            details.addEventListener('toggle', function() {
+                if (details.open) {
+                    modal.style.display = 'flex';
+                    // 触发重排以确保动画生效
+                    modal.offsetHeight;
+                    modal.classList.add('show');
+                } else {
+                    modal.classList.remove('show');
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                    }, 500);
+                }
+            });
+            
+            // 关闭按钮事件
+            closeBtn.addEventListener('click', function() {
+                modal.classList.remove('show');
+                details.open = false;
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 500);
+            });
+            
+            // 点击模态框背景关闭
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.classList.remove('show');
+                    details.open = false;
+                    setTimeout(() => {
+                        modal.style.display = 'none';
+                    }, 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
